@@ -48,7 +48,7 @@ jobs:
       - name: Install Flatpak tools & SDK
         if: steps.upstream.outputs.exists == 'false'
         run: |
-          sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
+          sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder libarchive-tools
           HOST="dl.flathub.org"
           REPO_PATH="repo/flathub.flatpakrepo"
           curl -fsSL "https://${HOST}/${REPO_PATH}" -o /tmp/flathub.flatpakrepo
