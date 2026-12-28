@@ -127,6 +127,6 @@ jobs:
 
             ### Install
             ```bash
-            flatpak install --user GRTMultiPlatform-\${{ steps.upstream.outputs.tag }}-x86_64.flatpak
+            flatpak install --user GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
             ```
           files: GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
