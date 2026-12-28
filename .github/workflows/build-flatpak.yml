@@ -45,6 +45,13 @@ jobs:
         run: |
           curl -L -o GRTMultiPlatform-linux-x64.zip "${{ steps.upstream.outputs.zip_url }}"
 
+      - name: Install Flatpak and flatpak-builder
+        if: steps.upstream.outputs.exists == 'false'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder elfutils
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org
+        
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
