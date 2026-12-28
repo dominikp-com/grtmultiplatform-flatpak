@@ -1,0 +1,13 @@
+# Flatpak build artifacts & local OSTree repos
+.flatpak-builder/
+build-dir/
+repo/
+
+# Downloaded upstream archives & generated bundles
+*.zip
+*.flatpak
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*~
