@@ -2,7 +2,7 @@
 
 Unofficial Flatpak packaging and repository for [GRTMultiPlatform](https://github.com/XquiziT-Arms/GRTMultiPlatform), a cross-platform rewrite of Gordon's Reloading Tool by XquiziT Arms.
 
-> **Disclaimer:** This repository only packages the official pre-built Linux releases of GRTMultiPlatform into a Flatpak. It is not affiliated with XquiziT Arms or the original Gordon's Reloading Tool team. Always verify load data against published reloading manuals.
+> **Disclaimer:** This repository only packages the official pre-built Linux releases of GRTMultiPlatform into a Flatpak. It is not affiliated with XquiziT Arms or the original Gordon's Reloading Tool team. Always verify load data against published reloading manuals. You use this software and its results at your own risk.
 
 ## Prerequisites
 
