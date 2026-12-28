@@ -1,0 +1,68 @@
+name: Build & Publish GRTMultiPlatform Flatpak
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:       # Allow manual runs from the Actions tab
+
+permissions:
+  contents: write          # Required to create releases and upload .flatpak files
+
+jobs:
+  build-flatpak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check latest upstream release
+        id: upstream
+        run: |
+          RELEASE_JSON=$(curl -s https://github.com)
+          TAG=$(echo "$RELEASE_JSON" | jq -r '.tag_name')
+          ZIP_URL=$(echo "$RELEASE_JSON" | jq -r '.assets[] | select(.name | endswith("linux-x64.zip")) | .browser_download_url')
+          ZIP_NAME=$(echo "$RELEASE_JSON" | jq -r '.assets[] | select(.name | endswith("linux-x64.zip")) | .name')
+
+          if [ -z "$TAG" ] || [ "$TAG" = "null" ] || [ -z "$ZIP_URL" ] || [ "$ZIP_URL" = "null" ]; then
+            echo "Could not find a valid release or linux-x64.zip asset."
+            exit 1
+          fi
+
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "zip_url=$ZIP_URL" >> $GITHUB_OUTPUT
+          echo "zip_name=$ZIP_NAME" >> $GITHUB_OUTPUT
+
+          # Check if this tag already exists in our repo
+          if git ls-remote --tags origin "refs/tags/$TAG" | grep -q "$TAG"; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Download upstream release zip
+        if: steps.upstream.outputs.exists == 'false'
+        run: |
+          curl -L -o GRTMultiPlatform-linux-x64.zip "${{ steps.upstream.outputs.zip_url }}"
+
+      - name: Build Flatpak bundle
+        if: steps.upstream.outputs.exists == 'false'
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
+          manifest-path: com.xquizitarms.GRTMultiPlatform.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
+      - name: Publish GitHub Release
+        if: steps.upstream.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.upstream.outputs.tag }}
+          name: GRTMultiPlatform ${{ steps.upstream.outputs.tag }} (Flatpak)
+          body: |
+            Automated Flatpak bundle built from upstream release `${{ steps.upstream.outputs.zip_name }}`.
+
+            ### Install
+            ```bash
+            flatpak install --user GRTMultiPlatform-\${{ steps.upstream.outputs.tag }}-x86_64.flatpak
+            ```
+          files: GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
