@@ -53,6 +53,10 @@ modules:
       - type: archive
         path: GRTMultiPlatform-linux-x64.zip
         strip-components: 1
+      - type: file
+        path: com.xquizitarms.GRTMultiPlatform.metainfo.xml
+
+        
 
 
 
