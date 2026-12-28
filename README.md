@@ -4,6 +4,8 @@ Unofficial Flatpak packaging and repository for [GRTMultiPlatform](https://githu
 
 > **Disclaimer:** This repository only packages the official pre-built Linux releases of GRTMultiPlatform into a Flatpak. It is not affiliated with XquiziT Arms or the original Gordon's Reloading Tool team. Always verify load data against published reloading manuals. You use this software and its results at your own risk.
 
+[![Build Flatpak](https://github.com/dominikp-com/grtmultiplatform-flatpak/actions/workflows/build-flatpak.yml/badge.svg)](https://github.com/dominikp-com/grtmultiplatform-flatpak/actions/workflows/build-flatpak.yml)
+
 ## Prerequisites
 
 Ensure Flatpak and the Flathub remote are configured on your system (needed to fetch the Freedesktop `25.08` runtime):
@@ -54,3 +56,7 @@ flatpak install --user GRTMultiPlatform-<version>-x86_64.flatpak
 flatpak uninstall --user com.xquizitarms.GRTMultiPlatform
 flatpak remote-delete --user grtmultiplatform
 ```
+
+## Notes
+
+All credit goes to [GRTMultiPlatform](https://github.com/XquiziT-Arms/GRTMultiPlatform) please pay tribute there. I put together this project to maintain a Flatpak bundle in-line with the official Linux releases. I will try to maintain this as time allows or until GMP has an official Flatpak installer. 
