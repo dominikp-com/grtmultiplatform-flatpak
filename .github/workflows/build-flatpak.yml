@@ -18,10 +18,11 @@ jobs:
       - name: Check latest upstream release
         id: upstream
         run: |
-          RELEASE_JSON=$(curl -s https://github.com)
-          TAG=$(echo "$RELEASE_JSON" | jq -r '.tag_name')
-          ZIP_URL=$(echo "$RELEASE_JSON" | jq -r '.assets[] | select(.name | endswith("linux-x64.zip")) | .browser_download_url')
-          ZIP_NAME=$(echo "$RELEASE_JSON" | jq -r '.assets[] | select(.name | endswith("linux-x64.zip")) | .name')
+          BASE_URL="https://github.com/XquiziT-Arms/GRTMultiPlatform"
+          LATEST_URL=$(curl -sIL -o /dev/null -w '%{url_effective}' "${BASE_URL}/releases/latest")
+          TAG="${LATEST_URL##*/}"
+          ZIP_NAME=$(curl -sL "${BASE_URL}/releases/expanded_assets/${TAG}" | grep -oE 'GRTMultiPlatform-[^"]+linux-x64\.zip' | head -n1)
+          ZIP_URL="${BASE_URL}/releases/download/${TAG}/${ZIP_NAME}"
 
           if [ -z "$TAG" ] || [ "$TAG" = "null" ] || [ -z "$ZIP_URL" ] || [ "$ZIP_URL" = "null" ]; then
             echo "Could not find a valid release or linux-x64.zip asset."
