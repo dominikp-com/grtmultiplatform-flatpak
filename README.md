@@ -19,7 +19,7 @@ Adding the GitHub Pages repository allows you to receive automatic updates via `
 1. **Add the repository:**
    ```bash
    flatpak remote-add --user --if-not-exists grtmultiplatform \
-     https://<your-github-username>.github.io/<your-repo-name>/grtmultiplatform.flatpakrepo
+     https://dominikp-com.github.io/grtmultiplatform-flatpak/grtmultiplatform.flatpakrepo
    ```
 
 2. **Install the application:**
