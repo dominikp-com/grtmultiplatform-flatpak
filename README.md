@@ -11,7 +11,7 @@ Unofficial Flatpak packaging and repository for [GRTMultiPlatform](https://githu
 Ensure Flatpak and the Flathub remote are configured on your system (needed to fetch the Freedesktop `25.08` runtime):
 
 ```bash
-flatpak remote-add --user --if-not-exists flathub https://flathub.org
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
 ## Option 1: Install from the Flatpak Repository (Recommended)
