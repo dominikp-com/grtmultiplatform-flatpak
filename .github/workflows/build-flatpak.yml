@@ -49,11 +49,11 @@ jobs:
         if: steps.upstream.outputs.exists == 'false'
         run: |
           sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
-          sudo flatpak remote-delete --system --force flathub || true
           HOST="dl.flathub.org"
           REPO_PATH="repo/flathub.flatpakrepo"
           curl -fsSL "https://${HOST}/${REPO_PATH}" -o /tmp/flathub.flatpakrepo
-          sudo flatpak remote-add --system --if-not-exists flathub /tmp/flathub.flatpakrepo
+          flatpak remote-add --user --if-not-exists flathub /tmp/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
         
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
