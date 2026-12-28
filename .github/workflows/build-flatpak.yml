@@ -57,7 +57,7 @@ jobs:
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
         run: |
-          flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean build-dir com.xquizitarms.GRTMultiPlatform.yml
+          flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean --install-deps-from=flathub build-dir com.xquizitarms.GRTMultiPlatform.yml
           flatpak build-bundle repo GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak com.xquizitarms.GRTMultiPlatform --runtime-repo=https://flathub.org
 
       - name: Publish GitHub Release
