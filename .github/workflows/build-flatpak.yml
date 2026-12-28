@@ -69,7 +69,17 @@ jobs:
           echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64 -d | gpg --batch --import
           flatpak build-update-repo --gpg-sign=${{ secrets.GPG_KEY_ID }} repo
           mkdir -p pages/repo && cp -r repo/* pages/repo/
-          printf "[Flatpak Repo]\nTitle=GRTMultiPlatform\nUrl=https://github.io" "${{ secrets.GPG_PUBLIC_KEY }}" > pages/grtmultiplatform.flatpakrepo
+
+          PAGES_HOST="dominikp-com.github.io"
+          REPO_SLUG="grtmultiplatform-flatpak"
+          BASE_URL="https://${PAGES_HOST}/${REPO_SLUG}"
+
+          cat << EOF > pages/grtmultiplatform.flatpakrepo
+          [Flatpak Repo]
+          Title=GRTMultiPlatform
+          Url=${BASE_URL}/repo
+          GPGKey=${{ secrets.GPG_PUBLIC_KEY }}
+          EOF
 
       - uses: actions/upload-pages-artifact@v3
         if: steps.upstream.outputs.exists == 'false'
