@@ -42,9 +42,9 @@ modules:
         #!/bin/sh
         APP_DIR="$XDG_DATA_HOME/GRTMultiPlatform"
         mkdir -p "$APP_DIR"
-        # Sync immutable binaries/plugins while preserving user data/Database edits
-        cp -rn /app/share/grtmultiplatform/* "$APP_DIR/"
-        cp -f /app/share/grtmultiplatform/GRTMultiPlatform "$APP_DIR/"
+        # Overwrite shipped binaries, DLLs, plugins, and Database on every launch/update
+        # without deleting user-created folders or files not present in /app/share/grtmultiplatform
+        cp -rf /app/share/grtmultiplatform/* "$APP_DIR/"
         cd "$APP_DIR" || exit 1
         exec ./GRTMultiPlatform "$@"
         EOF
