@@ -56,6 +56,32 @@ jobs:
           curl -fsSL "https://${HOST}/${REPO_PATH}" -o /tmp/flathub.flatpakrepo
           flatpak remote-add --user --if-not-exists flathub /tmp/flathub.flatpakrepo
 
+      - name: Generate AppStream MetaInfo
+        if: steps.upstream.outputs.exists == 'false'
+        run: |
+          # Strip any leading 'v' (e.g., v1.1.52 -> 1.1.52) for valid AppStream versioning
+          CLEAN_VERSION="${{ steps.upstream.outputs.tag }}"
+          CLEAN_VERSION="${CLEAN_VERSION#v}"
+          BUILD_DATE=$(date -u +%Y-%m-%d)
+
+          cat << EOF > com.xquizitarms.GRTMultiPlatform.metainfo.xml
+          <?xml version="1.0" encoding="UTF-8"?>
+          <component type="desktop-application">
+            <id>com.xquizitarms.GRTMultiPlatform</id>
+            <name>GRTMultiPlatform</name>
+            <summary>Internal-ballistics load development tool</summary>
+            <metadata_license>CC0-1.0</metadata_license>
+            <project_license>GPL-3.0-or-later</project_license>
+            <description>
+              <p>A free, cross-platform rewrite of Gordon's Reloading Tool for internal-ballistics load development.</p>
+            </description>
+            <launchable type="desktop-id">com.xquizitarms.GRTMultiPlatform.desktop</launchable>
+            <releases>
+              <release version="${CLEAN_VERSION}" date="${BUILD_DATE}" />
+            </releases>
+          </component>
+          EOF
+          
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
         run: |
@@ -101,6 +127,6 @@ jobs:
 
             ### Install
             ```bash
-            flatpak install --user GRTMultiPlatform-\${{ steps.upstream.outputs.tag }}-x86_64.flatpak
+            flatpak install --user GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
             ```
           files: GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak

@@ -21,7 +21,7 @@ modules:
       - cp -r * /app/share/grtmultiplatform/
       - chmod +x /app/share/grtmultiplatform/GRTMultiPlatform
 
-      # 2. Install icon & desktop entry (grab the PNG from the repo's packaging folder)
+      # 2. Install icon, desktop entry, & metainfo
       - install -Dm644 GRTMultiPlatform.png /app/share/icons/hicolor/256x256/apps/com.xquizitarms.GRTMultiPlatform.png
       - |
         cat << 'EOF' > /app/share/applications/com.xquizitarms.GRTMultiPlatform.desktop
@@ -34,6 +34,7 @@ modules:
         Type=Application
         Categories=Utility;Science;
         EOF
+      - install -Dm644 com.xquizitarms.GRTMultiPlatform.metainfo.xml /app/share/metainfo/com.xquizitarms.GRTMultiPlatform.metainfo.xml
 
       # 3. Create a wrapper script so the app runs from a writable XDG data directory
       - |
@@ -53,6 +54,10 @@ modules:
       - type: archive
         path: GRTMultiPlatform-linux-x64.zip
         strip-components: 1
+      - type: file
+        path: com.xquizitarms.GRTMultiPlatform.metainfo.xml
+
+        
 
 
 
