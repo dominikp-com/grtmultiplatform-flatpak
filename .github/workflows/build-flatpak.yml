@@ -45,7 +45,7 @@ jobs:
         run: |
           curl -L -o GRTMultiPlatform-linux-x64.zip "${{ steps.upstream.outputs.zip_url }}"
 
-      - name: Install Flatpak tools
+      - name: Install Flatpak tools & SDK
         if: steps.upstream.outputs.exists == 'false'
         run: |
           sudo apt-get update && sudo apt-get install -y flatpak flatpak-builder
@@ -53,15 +53,12 @@ jobs:
           REPO_PATH="repo/flathub.flatpakrepo"
           curl -fsSL "https://${HOST}/${REPO_PATH}" -o /tmp/flathub.flatpakrepo
           flatpak remote-add --user --if-not-exists flathub /tmp/flathub.flatpakrepo
-          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
-        
+
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
-        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
-        with:
-          bundle: GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak
-          manifest-path: com.xquizitarms.GRTMultiPlatform.yml
-          cache-key: flatpak-builder-${{ github.sha }}
+        run: |
+          flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean build-dir com.xquizitarms.GRTMultiPlatform.yml
+          flatpak build-bundle repo GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak com.xquizitarms.GRTMultiPlatform
 
       - name: Publish GitHub Release
         if: steps.upstream.outputs.exists == 'false'
