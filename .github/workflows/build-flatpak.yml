@@ -6,7 +6,9 @@ on:
   workflow_dispatch:       # Allow manual runs from the Actions tab
 
 permissions:
-  contents: write          # Required to create releases and upload .flatpak files
+  contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build-flatpak:
@@ -57,9 +59,26 @@ jobs:
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
         run: |
-          flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean --install-deps-from=flathub build-dir com.xquizitarms.GRTMultiPlatform.yml
+          flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean --install-deps-from=flathub --gpg-sign=${{ secrets.GPG_KEY_ID }} build-dir com.xquizitarms.GRTMultiPlatform.yml 
           flatpak build-bundle repo GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak com.xquizitarms.GRTMultiPlatform --runtime-repo=https://flathub.org
 
+      - name: Sign & stage Pages site
+        if: steps.upstream.outputs.exists == 'false'
+        run: |
+          echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64 -d | gpg --batch --import
+          flatpak build-update-repo --gpg-sign=${{ secrets.GPG_KEY_ID }} repo
+          mkdir -p pages/repo && cp -r repo/* pages/repo/
+          printf "[Flatpak Repo]\nTitle=GRTMultiPlatform\nUrl=https://github.io" "${{ secrets.GPG_PUBLIC_KEY }}" > pages/grtmultiplatform.flatpakrepo
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.upstream.outputs.exists == 'false'
+        with:
+          path: pages
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        if: steps.upstream.outputs.exists == 'false'
+          
       - name: Publish GitHub Release
         if: steps.upstream.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
