@@ -59,6 +59,7 @@ jobs:
       - name: Build Flatpak bundle
         if: steps.upstream.outputs.exists == 'false'
         run: |
+          echo "${{ secrets.GPG_PRIVATE_KEY }}" | base64 -d | gpg --batch --import
           flatpak-builder --user --repo=repo --disable-rofiles-fuse --force-clean --install-deps-from=flathub --gpg-sign=${{ secrets.GPG_KEY_ID }} build-dir com.xquizitarms.GRTMultiPlatform.yml 
           flatpak build-bundle repo GRTMultiPlatform-${{ steps.upstream.outputs.tag }}-x86_64.flatpak com.xquizitarms.GRTMultiPlatform --runtime-repo=https://flathub.org
 
