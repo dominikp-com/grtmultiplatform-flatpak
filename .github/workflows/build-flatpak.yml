@@ -2,8 +2,8 @@ name: Build & Publish GRTMultiPlatform Flatpak
 
 on:
   schedule:
-    - cron: '47 2 * * *'
-  workflow_dispatch:       # Allow manual runs from the Actions tab
+    - cron: '47 15 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
